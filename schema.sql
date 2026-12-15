@@ -31,5 +31,5 @@ CREATE TABLE
 
 ALTER TABLE courses ADD prix INT DEFAULT 0 CHECK (prix >= 0);
 ALTER TABLE courses ADD note_cours DECIMAL(10,2) CHECK (note_cours >= 0 AND note_cours <= 5);
-
+ALTER TABLE courses ADD nombre_inscrit DEFAULT 0 CHECK (nombre_inscrit >= 0);
 
