@@ -1,0 +1,35 @@
+-- day 1
+
+DROP DATABASE IF EXISTS skillnest_db;
+
+CREATE DATABASE skillnest_db;
+USE skillnest_db;
+
+CREATE TABLE
+    categories (
+        categorie_id INT AUTO_INCREMENT PRIMARY KEY,
+        nom VARCHAR(50) NOT NULL UNIQUE,
+        description VARCHAR(150),
+        date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+-- day 2
+-- 1
+
+CREATE TABLE
+    courses (
+        cours_id INT AUTO_INCREMENT PRIMARY KEY,
+        titre VARCHAR(100) NOT NULL,
+        cours_description TEXT NOT NULL,
+        formateur VARCHAR(100) NOT NULL,
+        niveau ENUM ('débutant', 'intermédiaire', 'avnacé') NOT NULL,
+        langue ENUM ('fr', 'ar', 'en') DEFAULT 'fr' NOT NULL,
+        duree_heure INT CHECK (duree_heure > 0) NOT NULL
+    );
+
+-- 2
+
+ALTER TABLE courses ADD prix INT DEFAULT 0 CHECK (prix >= 0);
+ALTER TABLE courses ADD note_cours DECIMAL(10,2) CHECK (note_cours >= 0 AND note_cours <= 5);
+
+
