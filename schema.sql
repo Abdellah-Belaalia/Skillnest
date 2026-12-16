@@ -25,11 +25,11 @@ CREATE TABLE
         formateur VARCHAR(100) NOT NULL,
         niveau ENUM ('débutant', 'intermédiaire', 'avancé') NOT NULL,
         langue ENUM ('fr', 'ar', 'en') DEFAULT 'fr' NOT NULL,
-        duree_heure INT CHECK (duree_heure > 0) NOT NULL
+        duree_heure DECIMAL(8,2) CHECK (duree_heure > 0) NOT NULL
     );
 
 -- 2
-ALTER TABLE courses ADD prix INT DEFAULT 0 CHECK (prix >= 0);
+ALTER TABLE courses ADD prix DECIMAL(8,2) DEFAULT 0 CHECK (prix >= 0);
 
 ALTER TABLE courses ADD note_cours DECIMAL(10, 2) CHECK (
     note_cours >= 0
