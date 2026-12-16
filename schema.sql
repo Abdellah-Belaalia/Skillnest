@@ -8,10 +8,10 @@ SET
 USE skillnest_db;
 
 CREATE TABLE
-    categories (
-        categorie_id INT AUTO_INCREMENT PRIMARY KEY,
+    catégories (
+        catégorie_id INT AUTO_INCREMENT PRIMARY KEY,
         nom VARCHAR(50) NOT NULL UNIQUE,
-        description VARCHAR(150),
+        description_catégorie VARCHAR(150),
         date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
 
@@ -23,7 +23,7 @@ CREATE TABLE
         titre VARCHAR(100) NOT NULL,
         cours_description TEXT NOT NULL,
         formateur VARCHAR(100) NOT NULL,
-        niveau ENUM ('débutant', 'intermédiaire', 'avnacé') NOT NULL,
+        niveau ENUM ('débutant', 'intermédiaire', 'avancé') NOT NULL,
         langue ENUM ('fr', 'ar', 'en') DEFAULT 'fr' NOT NULL,
         duree_heure INT CHECK (duree_heure > 0) NOT NULL
     );
@@ -43,6 +43,6 @@ ALTER TABLE courses ADD etat ENUM ('publie', 'brouillon') DEFAULT 'brouillon';
 ALTER TABLE courses ADD date_publication DATETIME DEFAULT CURRENT_TIMESTAMP;
 
 -- 3
-ALTER TABLE courses ADD categorie_id INT;
+ALTER TABLE courses ADD catégorie_id INT;
 
-ALTER TABLE courses ADD CONSTRAINT fk_course_categorie FOREIGN KEY (categorie_id) REFERENCES categories (categorie_id) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE courses ADD CONSTRAINT fk_course_catégorie FOREIGN KEY (catégorie_id) REFERENCES catégories (catégorie_id) ON DELETE RESTRICT ON UPDATE CASCADE;
