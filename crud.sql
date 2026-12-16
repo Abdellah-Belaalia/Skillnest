@@ -3,7 +3,6 @@ USE skillnest_db;
 -- -- ----------------------------------------------
 -- -- Ajouter un cours dans une catégorie existante
 -- -- ----------------------------------------------
-
 INSERT INTO
     courses (
         titre,
@@ -28,5 +27,18 @@ VALUES
 -- -- --------------------------------------------------
 -- -- publier un de mes brouillons avec la date du jour
 -- -- --------------------------------------------------
+UPDATE courses
+SET
+    etat = "publie",
+    date_publication = DEFAULT
+WHERE
+    cours_id = 13;
 
-UPDATE courses SET etat = "publie", date_publication = DEFAULT WHERE cours_id = 13;
+-- -----------------------------------------------------------------------
+-- Augmenter le nombre d'inscrits d'un cours par 1 qu'on quelque s'incrire
+-- -----------------------------------------------------------------------
+UPDATE courses
+SET
+    nombre_inscrit = nombre_inscrit + 1
+WHERE
+    cours_id = 13;
