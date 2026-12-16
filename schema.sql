@@ -1,8 +1,10 @@
 -- day 1
-
 DROP DATABASE IF EXISTS skillnest_db;
 
-CREATE DATABASE skillnest_db;
+CREATE DATABASE skillnest_db CHARACTER
+SET
+    utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 USE skillnest_db;
 
 CREATE TABLE
@@ -15,7 +17,6 @@ CREATE TABLE
 
 -- day 2
 -- 1
-
 CREATE TABLE
     courses (
         cours_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -28,11 +29,20 @@ CREATE TABLE
     );
 
 -- 2
-
 ALTER TABLE courses ADD prix INT DEFAULT 0 CHECK (prix >= 0);
-ALTER TABLE courses ADD note_cours DECIMAL(10,2) CHECK (note_cours >= 0 AND note_cours <= 5);
+
+ALTER TABLE courses ADD note_cours DECIMAL(10, 2) CHECK (
+    note_cours >= 0
+    AND note_cours <= 5
+);
+
 ALTER TABLE courses ADD nombre_inscrit INT DEFAULT 0 CHECK (nombre_inscrit >= 0);
-ALTER TABLE courses ADD etat ENUM('publie', 'brouillon') DEFAULT 'brouillon';
-ALTER TABLE courses ADD date_publication DATETIME DEFAULT CURRENT_TIMESTAMP
 
+ALTER TABLE courses ADD etat ENUM ('publie', 'brouillon') DEFAULT 'brouillon';
 
+ALTER TABLE courses ADD date_publication DATETIME DEFAULT CURRENT_TIMESTAMP;
+
+-- 3
+ALTER TABLE courses ADD categorie_id INT;
+
+ALTER TABLE courses ADD CONSTRAINT fk_course_categorie FOREIGN KEY (categorie_id) REFERENCES categories (categorie_id) ON DELETE RESTRICT ON UPDATE CASCADE;
