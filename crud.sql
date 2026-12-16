@@ -24,3 +24,9 @@ VALUES
         299.00,
         1
     );
+
+-- -- --------------------------------------------------
+-- -- publier un de mes brouillons avec la date du jour
+-- -- --------------------------------------------------
+
+UPDATE courses SET etat = "publie", date_publication = DEFAULT WHERE cours_id = 13;
