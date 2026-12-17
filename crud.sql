@@ -51,3 +51,9 @@ SET
     prix = prix * 0.8
 WHERE 
     catégorie_id = 6;
+
+-- -- ---------------------------------------------------------------------------------
+-- -- Supprimer un cours retiré du catalogue, afin de garder seulement les cours utiles
+-- -- ---------------------------------------------------------------------------------
+
+DELETE FROM courses WHERE cours_id = 14;
