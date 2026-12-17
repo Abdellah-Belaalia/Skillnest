@@ -34,11 +34,20 @@ SET
 WHERE
     cours_id = 13;
 
--- -----------------------------------------------------------------------
--- Augmenter le nombre d'inscrits d'un cours par 1 qu'on quelque s'incrire
--- -----------------------------------------------------------------------
+-- -- -----------------------------------------------------------------------
+-- -- Augmenter le nombre d'inscrits d'un cours par 1 qu'on quelque s'incrire
+-- -- -----------------------------------------------------------------------
 UPDATE courses
 SET
     nombre_inscrit = nombre_inscrit + 1
 WHERE
     cours_id = 13;
+
+-- -- -------------------------------------------
+-- -- Baisser les cours d'une catégories par 20%
+-- -- -------------------------------------------
+UPDATE courses
+SET 
+    prix = prix * 0.8
+WHERE 
+    catégorie_id = 6;
