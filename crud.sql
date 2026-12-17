@@ -3,6 +3,7 @@ USE skillnest_db;
 -- -- ----------------------------------------------
 -- -- Ajouter un cours dans une catégorie existante
 -- -- ----------------------------------------------
+
 INSERT INTO
     courses (
         titre,
@@ -18,7 +19,7 @@ VALUES
         'PHP et MySQL pour débutants',
         'Apprendre PHP et MySQL pour créer des applications web dynamiques.',
         'Salma Benali',
-        'debutant',
+        'débutant',
         18.0,
         299.00,
         1
@@ -27,16 +28,20 @@ VALUES
 -- -- --------------------------------------------------
 -- -- publier un de mes brouillons avec la date du jour
 -- -- --------------------------------------------------
+
+SELECT * FROM courses WHERE cours_id = 13;
 UPDATE courses
 SET
     etat = "publie",
-    date_publication = DEFAULT
+    date_publication = (CURRENT_TIME)
 WHERE
     cours_id = 13;
 
 -- -- -----------------------------------------------------------------------
 -- -- Augmenter le nombre d'inscrits d'un cours par 1 qu'on quelque s'incrire
 -- -- -----------------------------------------------------------------------
+
+SELECT * FROM courses WHERE cours_id = 13;
 UPDATE courses
 SET
     nombre_inscrit = nombre_inscrit + 1
@@ -46,6 +51,8 @@ WHERE
 -- -- -------------------------------------------
 -- -- Baisser les cours d'une catégories par 20%
 -- -- -------------------------------------------
+
+SELECT * FROM courses WHERE catégorie_id = 6;
 UPDATE courses
 SET
     prix = prix * 0.8
@@ -55,6 +62,8 @@ WHERE
 -- -- ---------------------------------------------------------------------------------
 -- -- Supprimer un cours retiré du catalogue, afin de garder seulement les cours utiles
 -- -- ---------------------------------------------------------------------------------
+
+SELECT * FROM courses WHERE cours_id = 14;
 DELETE FROM courses
 WHERE
     cours_id = 14;
@@ -63,6 +72,7 @@ WHERE
 -- -- Tenter de supprimer une catégorie qui a des cours
 -- -- -----------------------------------------------------
 
+SELECT * FROM courses WHERE catégorie_id = 1;
 DELETE FROM catégories
 WHERE
     catégorie_id = 1;

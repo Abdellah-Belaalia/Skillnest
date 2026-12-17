@@ -12,7 +12,7 @@ CREATE TABLE
         catégorie_id INT AUTO_INCREMENT PRIMARY KEY,
         nom VARCHAR(50) NOT NULL UNIQUE,
         description_catégorie VARCHAR(150),
-        date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        date_creation DATE NOT NULL DEFAULT (CURRENT_TIME)
     );
 
 -- day 2
@@ -29,20 +29,21 @@ CREATE TABLE
     );
 
 -- 2
-ALTER TABLE courses ADD prix DECIMAL(8,2) DEFAULT 0 CHECK (prix >= 0);
+ALTER TABLE courses ADD prix DECIMAL(8,2) NOT NULL DEFAULT 0 CHECK (prix >= 0);
 
-ALTER TABLE courses ADD note_cours DECIMAL(10, 2) CHECK (
+ALTER TABLE courses ADD note_cours DECIMAL(2,1) CHECK (
     note_cours >= 0
     AND note_cours <= 5
 );
 
-ALTER TABLE courses ADD nombre_inscrit INT DEFAULT 0 CHECK (nombre_inscrit >= 0);
+ALTER TABLE courses ADD nombre_inscrit INT NOT NULL DEFAULT 0 CHECK (nombre_inscrit >= 0);
 
-ALTER TABLE courses ADD etat ENUM ('publie', 'brouillon') DEFAULT 'brouillon';
+ALTER TABLE courses ADD etat ENUM ('publie', 'brouillon') NOT NULL DEFAULT 'brouillon';
 
-ALTER TABLE courses ADD date_publication DATETIME DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE courses ADD date_publication DATE NULL;
 
 -- 3
-ALTER TABLE courses ADD catégorie_id INT;
+ALTER TABLE courses ADD catégorie_id INT NOT NULL;
 
 ALTER TABLE courses ADD CONSTRAINT fk_course_catégorie FOREIGN KEY (catégorie_id) REFERENCES catégories (catégorie_id) ON DELETE RESTRICT ON UPDATE CASCADE;
+
