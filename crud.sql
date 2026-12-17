@@ -47,13 +47,64 @@ WHERE
 -- -- Baisser les cours d'une catégories par 20%
 -- -- -------------------------------------------
 UPDATE courses
-SET 
+SET
     prix = prix * 0.8
-WHERE 
+WHERE
     catégorie_id = 6;
 
 -- -- ---------------------------------------------------------------------------------
 -- -- Supprimer un cours retiré du catalogue, afin de garder seulement les cours utiles
 -- -- ---------------------------------------------------------------------------------
+DELETE FROM courses
+WHERE
+    cours_id = 14;
 
-DELETE FROM courses WHERE cours_id = 14;
+-- -- -----------------------------------------------------
+-- -- Tenter de supprimer une catégorie qui a des cours
+-- -- -----------------------------------------------------
+
+DELETE FROM catégories
+WHERE
+    catégorie_id = 1;
+
+-- -------------------------------------------------------------------------------------------------------------------
+-- -- Error message :
+-- -- ERROR 1451 (23000) at line 65: Cannot delete or update a parent row:
+-- -- a foreign key constraint fails (`skillnest_db`.`courses`, CONSTRAINT `fk_course_catégorie` FOREIGN KEY (`catégorie_id`) REFERENCES `catégories` (`catégorie_id`) ON DELETE RESTRICT ON UPDATE CASCADE)
+-- ---------------------------------------------------------------------------------------------------------------------
+
+-- -- -----------------------------------------------------
+-- -- Tenter d'insérer un cours de 0 heure
+-- -- -----------------------------------------------------
+
+INSERT INTO
+    courses (titre, cours_description, formateur, duree_heure)
+VALUES
+    (
+        'Introduction gratuite à HTML',
+        'Une présentation rapide des bases du HTML pour découvrir le développement web.',
+        'Salma Benali',
+        0.00
+    );
+
+-- --------------------------------------------------------------------------------
+-- -- Error message :
+-- -- ERROR 3819 (HY000) at line 81: Check constraint 'courses_chk_1' is violated.
+-- --------------------------------------------------------------------------------
+
+-- -- -----------------------------------------------------
+-- -- Tenter d'insérer une catégorie au nom déjà pris
+-- -- -----------------------------------------------------
+
+INSERT INTO
+    catégories (nom, description_catégorie)
+VALUES
+    (
+        'Web Development',
+        'New description for web development courses.'
+    );
+
+-- --------------------------------------------------------------------------------------------
+-- -- Error message :
+-- -- ERROR 1062 (23000) at line 99: Duplicate entry 'Web Development' for key 'catégories.nom'
+-- --------------------------------------------------------------------------------------------
