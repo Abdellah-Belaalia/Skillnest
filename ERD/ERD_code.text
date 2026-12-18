@@ -1,0 +1,45 @@
+//Skillnest_db
+
+Enum niveau_enum {
+  debutant
+  intermediaire
+  avance
+  }
+
+Enum langue_enum {
+  fr
+  ar
+  en
+  }
+
+Enum status_enum {
+  publie
+  brouillon
+}
+
+Table categories {
+  category_id integer [pk, increment]
+  nom varchar(50) [not null, unique]
+  description text [null]
+  date_creation date [not null, default: `CURRENT_DATE`]
+}
+
+Table courses {
+  cours_id integer [pk, increment]
+  titre varchar(100) [not null]
+  description text [not null]
+  formateur varchar(100) [not null]
+  niveau niveau_enum [not null]
+  langue langue_enum [default: 'fr', not null] 
+  duree_heure int [note: 'CHECK duree_heure > 0', not null]
+  prix decimal(10,2) [not null, default: 0, note: 'CHECK prix >= 0']
+  note_cours decimal(2,1) [null, note: 'CHECK note_cours >= 0 AND note_cours <= 5']
+  nombre_inscrit int [not null, default: 0, note: 'CHECK nombre_inscrit >= 0']
+  statut status_enum [not null, default: 'brouillon']
+  date_publication date [null]
+  category_id int [not null]  
+}
+
+Ref : categories.category_id < courses.category_id [delete: restrict, update: cascade]
+
+
